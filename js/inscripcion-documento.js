@@ -89,7 +89,10 @@
     const seen=new Set();
     for(const s of students){const key=s.carnet.trim().toLocaleUpperCase();if(seen.has(key))throw failure('CARNETS_REPETIDOS','Hay carnets repetidos. Revisa la lista de alumnos.');seen.add(key);}
     const clean=(fields,obj)=>Object.fromEntries(fields.filter(([, ,type])=>type!=='schedule').map(([key])=>[key,String(obj[key]??'').trim()||'________________']));
-    const shared={...clean(teamFields,project),...clean(projectFields,project),institucionDireccion:project.institucion+'\n'+project.direccionInstitucion,fecha:date(project.entrega),lugar:emissionPlace,fechaEmision:emissionDate(project.entrega),inicio:date(project.inicio),fin:date(project.fin),periodo:date(project.inicio)+' a '+date(project.fin),solicitud_estudiantes:students.length===1?'1 estudiante apto':students.length+' estudiantes aptos',carreras:project.carrera.trim(),incluirCartaInstitucion:project.incluirCartaInstitucion===true,beneficiarios:'________________'};
+    const deptRaw=String(project.departamento??'').trim().replace(/^departamento\s+de\s+/i,'').trim();
+    const departamentoEncabezado=deptRaw?'DEPARTAMENTO DE '+deptRaw.toLocaleUpperCase('es-SV'):'DEPARTAMENTO DE _________________________';
+    const carreraEncabezado=String(project.carrera??'').trim()?'CARRERA: '+String(project.carrera).trim().toLocaleUpperCase('es-SV'):'';
+    const shared={...clean(teamFields,project),...clean(projectFields,project),departamentoEncabezado,carreraEncabezado,institucionDireccion:project.institucion+'\n'+project.direccionInstitucion,fecha:date(project.entrega),lugar:emissionPlace,fechaEmision:emissionDate(project.entrega),inicio:date(project.inicio),fin:date(project.fin),periodo:date(project.inicio)+' a '+date(project.fin),solicitud_estudiantes:students.length===1?'1 estudiante apto':students.length+' estudiantes aptos',carreras:project.carrera.trim(),incluirCartaInstitucion:project.incluirCartaInstitucion===true,beneficiarios:'________________'};
     return {...shared,alumnos:students.map(s=>{
       const horarios=schedule.rows(s.disponibilidad,String(s.otros||'').trim());
       // The original availability table has three rows. Keep those blank slots for short schedules.

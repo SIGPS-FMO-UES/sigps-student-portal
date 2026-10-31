@@ -6,7 +6,6 @@
     "[Content_Types].xml": "f4a154de51c1396353eed90c1d91ee06703f94ce8fb8e7f2f79311c648249d99",
     "_rels/.rels": "e19238d7a71fa7a2490776252686f70e2de6238c87cd509b5e3a3cc07c2ea4df",
     "word/_rels/document.xml.rels": "befa8ff09261b50018432b44c50cc5689d27b6d9cc3edfdad836304f23ac69f0",
-    "word/media/image1.png": "d03924a3e47b706c432173fe77c0dd8d92a26331025f9bd868c399cc0357e853",
     "word/theme/theme1.xml": "a6d6be71a15ce85bec1c2effef083250e6f60b3cc0ac6a632307180a5e9a304f",
     "word/settings.xml": "2b56af64c731017f57e9d9aae4068da49c3c3e3d1c5fa62e47818b46f42b64bd",
     "word/numbering.xml": "fc6cef945646fffa5315230b80f2f5233c8a97c58b587b070c88a0c05110d46c",
@@ -17,6 +16,7 @@
     "docProps/app.xml": "8ccf14aad5cd61c182f31340705a25de896b3289c557b75f18b3252d4b4378e8"
   },
   "changed_parts": [
-    "word/document.xml"
+    "word/document.xml",
+    "word/media/image1.png"
   ]
 }

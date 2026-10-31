@@ -12,9 +12,8 @@
   <link rel="apple-touch-icon" href="assets/logo-fmo-ues.jpg">
   <title>Portal Estudiantil · Servicio Social · FMO–UES</title>
   <link rel="stylesheet" href="css/header.css?v=20261027c">
-  <link rel="stylesheet" href="css/portal.css?v=20261027c">
+  <link rel="stylesheet" href="css/portal.css?v=388b5d010eab">
   <link rel="stylesheet" href="css/procesos.css?v=20261027c">
-  <link rel="stylesheet" href="css/modo-documentos.css?v=20261027c">
   <link rel="stylesheet" href="css/cartas.css?v=20261027c">
 </head>
 <body>
@@ -175,27 +174,57 @@
           <div class="formats-grid">
             <article class="format-card">
               <div class="format-card-body">
-                <span class="format-code">F1</span>
-                <h4 class="format-title">Hoja de Inscripción y Cartas 1 y 2</h4>
-                <p class="format-desc">Formulario No. 1, asignación de tutor y aprobación de plan de trabajo.</p>
-              </div>
-              <a href="procesos.html?crear=1&amp;doc=f1#inscripcion" class="format-btn">Llenar formato en línea</a>
-            </article>
-
-            <article class="format-card">
-              <div class="format-card-body">
-                <span class="format-code">Carta</span>
+                <span class="format-code">Carta Institución</span>
                 <h4 class="format-title">Carta de la Institución</h4>
-                <p class="format-desc">Solicitud emitida por la institución receptora para tus horas de servicio.</p>
+                <p class="format-desc">Solicitud de la entidad receptora para pedir estudiantes.</p>
               </div>
-              <a href="procesos.html?crear=1&amp;doc=carta_institucion#inscripcion" class="format-btn">Llenar formato en línea</a>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="carta_institucion">Ver ejemplo</button>
+                <a href="procesos.html?crear=1&amp;doc=carta_institucion#inscripcion" class="format-btn primary">Generar</a>
+              </div>
             </article>
 
             <article class="format-card">
               <div class="format-card-body">
-                <span class="format-code">60%</span>
+                <span class="format-code">Formulario N.º 1</span>
+                <h4 class="format-title">Hoja de Inscripción</h4>
+                <p class="format-desc">Ficha individual de datos y disponibilidad horaria.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="f1">Ver ejemplo</button>
+                <a href="procesos.html?crear=1&amp;doc=f1#inscripcion" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Carta N.º 1</span>
+                <h4 class="format-title">Asignación de Tutor</h4>
+                <p class="format-desc">Oficio que asigna oficialmente al docente tutor.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="carta1">Ver ejemplo</button>
+                <a href="procesos.html?formato=carta1#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Carta N.º 2</span>
+                <h4 class="format-title">Aprobación del Plan</h4>
+                <p class="format-desc">Constancia de aprobación del plan de trabajo y horas.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="carta2">Ver ejemplo</button>
+                <a href="procesos.html?formato=carta2#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">60 %</span>
                 <h4 class="format-title">Constancia Académica</h4>
-                <p class="format-desc">Certificación oficial emitida por Administración Académica (60% de avance).</p>
+                <p class="format-desc">Emitida por Administración Académica (60 % de avance).</p>
               </div>
               <span class="format-btn static-btn">Tramitar en ventanilla</span>
             </article>
@@ -210,20 +239,14 @@
           <div class="formats-grid">
             <article class="format-card">
               <div class="format-card-body">
-                <span class="format-code">Doc</span>
+                <span class="format-code">Anteproyecto</span>
                 <h4 class="format-title">Proyecto y Cronograma</h4>
-                <p class="format-desc">Plan de trabajo formal y cronograma con cálculo de horas semanales.</p>
+                <p class="format-desc">Plan de trabajo formal con cálculo de horas semanales.</p>
               </div>
-              <a href="procesos.html#proyecto" class="format-btn">Preparar proyecto</a>
-            </article>
-
-            <article class="format-card">
-              <div class="format-card-body">
-                <span class="format-code">Word</span>
-                <h4 class="format-title">Plantilla editable en blanco</h4>
-                <p class="format-desc">Descarga el modelo oficial en Word para trabajar de forma independiente.</p>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="proyecto">Ver ejemplo</button>
+                <a href="procesos.html#proyecto" class="format-btn primary">Generar</a>
               </div>
-              <a href="documentos/procesos/proyecto.docx" download class="format-btn">Descargar plantilla Word</a>
             </article>
           </div>
         </div>
@@ -238,27 +261,147 @@
               <div class="format-card-body">
                 <span class="format-code">Memoria</span>
                 <h4 class="format-title">Memoria de Servicio Social</h4>
-                <p class="format-desc">Redacta tu memoria final con portada institucional, resultados y anexos.</p>
+                <p class="format-desc">Documento completo con portada, capítulos y anexos llenos.</p>
               </div>
-              <a href="procesos.html#memoria" class="format-btn">Preparar memoria</a>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="memoria">Ver ejemplo</button>
+                <a href="procesos.html#memoria" class="format-btn primary">Generar</a>
+              </div>
             </article>
 
             <article class="format-card">
               <div class="format-card-body">
-                <span class="format-code">F2–F8</span>
-                <h4 class="format-title">Paquete de Formatos de Seguimiento</h4>
-                <p class="format-desc">Control de asesorías (F2), asistencia (F7), informes 50% y 100%, y evaluaciones.</p>
+                <span class="format-code">Formulario N.º 2</span>
+                <h4 class="format-title">Control de Asesorías</h4>
+                <p class="format-desc">Encabezado del proyecto con tabla para firmas de asesoría.</p>
               </div>
-              <a href="documentos/procesos/memoria.docx" download class="format-btn">Descargar formatos Word</a>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="f2">Ver ejemplo</button>
+                <a href="procesos.html?formato=f2#formato" class="format-btn primary">Generar</a>
+              </div>
             </article>
 
             <article class="format-card">
               <div class="format-card-body">
-                <span class="format-code">Cartas</span>
-                <h4 class="format-title">Constancias de Aprobación y Cierre</h4>
-                <p class="format-desc">Modelos de Cartas 3 a 6 para aprobación de tutor y cumplimiento de horas.</p>
+                <span class="format-code">Formulario N.º 3</span>
+                <h4 class="format-title">Informe del 50 %</h4>
+                <p class="format-desc">Reporte de avance, cumplimiento y dificultades al 50 %.</p>
               </div>
-              <a href="documentos/procesos/memoria.docx" download class="format-btn">Descargar modelos Word</a>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="f3">Ver ejemplo</button>
+                <a href="procesos.html?formato=f3#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Formulario N.º 4</span>
+                <h4 class="format-title">Informe del 100 %</h4>
+                <p class="format-desc">Reporte final de actividades ejecutadas y cierre de horas.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="f4">Ver ejemplo</button>
+                <a href="procesos.html?formato=f4#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Formulario N.º 5</span>
+                <h4 class="format-title">Supervisión y Evaluación</h4>
+                <p class="format-desc">Ficha de visita y seguimiento del tutor e institución.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="f5">Ver ejemplo</button>
+                <a href="procesos.html?formato=f5#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Formulario N.º 6</span>
+                <h4 class="format-title">Desempeño del Estudiante</h4>
+                <p class="format-desc">Cuadro en blanco para evaluación confidencial institucional.</p>
+              </div>
+              <button type="button" class="format-btn" data-preview="f6">Ver ejemplo</button>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Formulario N.º 7</span>
+                <h4 class="format-title">Control de Asistencia</h4>
+                <p class="format-desc">Cuadro diario en blanco para llenar a mano, firmar y sellar.</p>
+              </div>
+              <button type="button" class="format-btn" data-preview="f7">Ver ejemplo</button>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Formulario N.º 8</span>
+                <h4 class="format-title">Formulario 3–5 MINED</h4>
+                <p class="format-desc">Ficha estadística de localidad, beneficiarios y presupuesto.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="f8">Ver ejemplo</button>
+                <a href="procesos.html?formato=f8#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Carta N.º 3</span>
+                <h4 class="format-title">Constancia del Tutor</h4>
+                <p class="format-desc">Constancia del docente tutor sobre horas cumplidas.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="carta3">Ver ejemplo</button>
+                <a href="procesos.html?formato=carta3#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Carta N.º 4</span>
+                <h4 class="format-title">Constancia Subunidad</h4>
+                <p class="format-desc">Constancia de finalización emitida por Subunidad.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="carta4">Ver ejemplo</button>
+                <a href="procesos.html?formato=carta4#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Carta N.º 5</span>
+                <h4 class="format-title">Modelo de Certificación</h4>
+                <p class="format-desc">Formato oficial de referencia emitido por la UPS.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="carta5">Ver ejemplo</button>
+                <a href="procesos.html?formato=carta5#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Carta N.º 6</span>
+                <h4 class="format-title">Constancia de Institución</h4>
+                <p class="format-desc">Constancia de finalización firmada por el responsable.</p>
+              </div>
+              <div class="format-actions">
+                <button type="button" class="format-btn" data-preview="carta6">Ver ejemplo</button>
+                <a href="procesos.html?formato=carta6#formato" class="format-btn primary">Generar</a>
+              </div>
+            </article>
+
+            <article class="format-card">
+              <div class="format-card-body">
+                <span class="format-code">Evidencias 4×4</span>
+                <h4 class="format-title">Evidencias Fotográficas</h4>
+                <p class="format-desc">Cuadrícula 4×4 en blanco (16 espacios por página).</p>
+              </div>
+              <button type="button" class="format-btn" data-preview="evidencias">Ver ejemplo</button>
             </article>
           </div>
         </div>
@@ -459,7 +602,8 @@
   <script src="js/cartas-documento.js"></script>
   <script src="js/cartas.js"></script>
   <script src="js/header.js?v=89e23077a46c"></script>
+  <script src="js/ejemplos-vista.js?v=ec8a18009c6a"></script>
+  <script src="js/ejemplos-modal.js?v=ded911490279"></script>
   <script src="js/portal.js?v=c8c196ac8312"></script>
-  <script src="js/modo-documentos.js?v=84f36bb11dd2"></script>
 </body>
 </html>

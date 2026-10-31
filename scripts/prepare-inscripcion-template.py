@@ -7,7 +7,11 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 import base64
+import sys
 from lxml import etree as E
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ues_header import make_header_table_lxml, UES_LOGO_PATH
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'documentos/procesos/inscripcion.docx'
 TARGET=ROOT/'documentos/plantillas/inscripcion.docx'
@@ -92,8 +96,31 @@ with ZipFile(SOURCE) as z:
             r=E.SubElement(p,q('r'));r.append(deepcopy(style));E.SubElement(r,q('tab'));E.SubElement(r,q('t')).text=label
     # Remove the sample's forced line wrap so a short career name is not stretched.
     for br in b[38].xpath('.//w:br',namespaces=NS):br.getparent().remove(br)
-    # Keep the signature line in the middle; no signatures or seals are generated.
-    for i in [53,80,112]: replace(b[i],txt(b[i]),'DEPARTAMENTO DE {departamento}')
+    # Clean borderless 3-column institutional header with user's UES Minerva logo (rId5)
+    # Remove floating anchors & old header paragraphs in F1 (51..54), Carta 1 (78..81), Carta 2 (108..113).
+    header_specs = [
+        (50, [51, 52, 53, 54]),
+        (77, [78, 79, 80, 81]),
+        (107, [108, 109, 110, 111, 112, 113]),
+    ]
+    for insert_after_idx, remove_indices in header_specs:
+        anchor_p = b[insert_after_idx]
+        tbl_el = make_header_table_lxml(
+            None,
+            'rId5',
+            dept_line='{departamentoEncabezado}',
+            career_line='{carreraEncabezado}',
+            unit_line='SUB-UNIDAD DE PROYECCIÓN SOCIAL',
+        )
+        anchor_p.addnext(tbl_el)
+        for ri in remove_indices:
+            if b[ri].getparent() is not None:
+                b[ri].getparent().remove(b[ri])
+    for anc in list(root.xpath('//w:drawing[wp:anchor]', namespaces={'w': W, 'wp': 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'})):
+        run = anc.getparent()
+        anc.getparent().remove(anc)
+        if run is not None and run.tag == q('r') and len(run) == 0:
+            run.getparent().remove(run)
     for row,col,key in [(0,1,'nombre'),(0,3,'carnet'),(1,1,'carrera'),(1,3,'codigo'),(3,0,'direccion'),(3,2,'fijo'),(4,2,'movil'),(6,1,'porcentaje')]:
         fill(cell(57,row,col),'{'+key+'}'+(' %' if key=='porcentaje' else ''))
     fill(cell(57,5,1),' {email}')
@@ -119,6 +146,8 @@ with ZipFile(SOURCE) as z:
     replace(b[117],'________________________________________________________',' {carrera}')
     for col,key in enumerate(['titulo','lugarEjecucion','periodo','costos','financiamiento','horas']):fill(cell(121,1,col),'{'+key+'}')
     replace(b[125],txt(b[125]),'{fechaEmision}')
+    for idx, el in enumerate(root.xpath('//wp:docPr', namespaces={'wp': 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'}), 1):
+        el.set('id', str(idx))
     # Explicit page starts prevent the original natural pagination from drifting
     # when optional blank text is replaced. Repeat the original individual pages.
     for i in [49,76,106]:start_page(b[i])
@@ -133,6 +162,27 @@ with ZipFile(SOURCE) as z:
     for i in [98,99,100,101]:
         pr=b[i].find('w:pPr',NS)
         if pr.find('w:keepNext',NS) is None:E.SubElement(pr,q('keepNext'))
+    # Use range-based slicing on preserved element references before insertion/removal changed indices
+    f1_block = b[49:75]
+    c1_block = b[76:103]
+    c2_block = b[106:131]
+    c1_title_anchor = b[76]
+    # Keep header table inserted as sibling in XML body before clearing
+    hdr_after = {id(anchor): anchor.getnext() for anchor in [b[50], b[77], b[107]]}
+    def collect_section(block, after_p):
+        out = []
+        for el in block:
+            if el.getparent() is None:
+                continue
+            out.append(el)
+            if el is after_p:
+                out.append(hdr_after[id(after_p)])
+        return out
+    body_f1 = collect_section(f1_block, b[50])
+    body_c1 = collect_section(c1_block, b[77])
+    body_c2 = collect_section(c2_block, b[107])
+    sect_pr = b[-1]
+    inst_block = [e for e in b[29:49] if e.getparent() is not None]
     for e in list(body):body.remove(e)
     body.append(paragraph('{^incluirCartaInstitucion}'))
     for e in instruction_page(
@@ -142,14 +192,14 @@ with ZipFile(SOURCE) as z:
     ):body.append(e)
     body.append(paragraph('{/incluirCartaInstitucion}'))
     body.append(paragraph('{#incluirCartaInstitucion}'))
-    for e in b[29:49]:body.append(e)
+    for e in inst_block:body.append(e)
     body.append(paragraph('{/incluirCartaInstitucion}'))
     body.append(paragraph('{#alumnos}'))
-    for e in b[49:75]:body.append(e)
+    for e in body_f1:body.append(e)
     body.append(paragraph('{/alumnos}'))
-    for e in b[76:103]:body.append(e)
+    for e in body_c1:body.append(e)
     body.append(paragraph('{#alumnos}'))
-    for e in b[106:131]:body.append(e)
+    for e in body_c2:body.append(e)
     body.append(paragraph('{/alumnos}'))
     for e in instruction_page(
         'Adjunta la constancia del 60 % de materias aprobadas',
@@ -157,15 +207,23 @@ with ZipFile(SOURCE) as z:
         'Sustituye esta hoja por las constancias académicas al final del expediente.',
         new_page=True
     ):body.append(e)
-    body.append(b[-1])
+    body.append(sect_pr)
     # A sample TOC bookmark is not referenced in the extracted packet and cannot
     # have the same id/name on every repeated individual letter.
     for e in root.xpath('//w:bookmarkStart|//w:bookmarkEnd|//w:lastRenderedPageBreak',namespaces=NS):e.getparent().remove(e)
     TARGET.parent.mkdir(parents=True,exist_ok=True)
+    logo_bytes=UES_LOGO_PATH.read_bytes()
     with ZipFile(TARGET,'w',ZIP_DEFLATED) as out:
-        for item in z.infolist():out.writestr(deepcopy(item),E.tostring(root,xml_declaration=True,encoding='UTF-8',standalone=True) if item.filename=='word/document.xml' else z.read(item.filename))
-    parts={n:sha256(z.read(n)).hexdigest() for n in z.namelist() if n!='word/document.xml'}
-manifest={'source':'documentos/procesos/inscripcion.docx','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'template':'documentos/plantillas/inscripcion.docx','preserved_parts':parts,'changed_parts':['word/document.xml']}
+        for item in z.infolist():
+            if item.filename=='word/document.xml':
+                data=E.tostring(root,xml_declaration=True,encoding='UTF-8',standalone=True)
+            elif item.filename=='word/media/image1.png':
+                data=logo_bytes
+            else:
+                data=z.read(item.filename)
+            out.writestr(deepcopy(item),data)
+    parts={n:sha256(z.read(n)).hexdigest() for n in z.namelist() if n not in ('word/document.xml','word/media/image1.png')}
+manifest={'source':'documentos/procesos/inscripcion.docx','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'template':'documentos/plantillas/inscripcion.docx','preserved_parts':parts,'changed_parts':['word/document.xml','word/media/image1.png']}
 (ROOT/'documentos/plantillas/inscripcion-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 # Keep the existing offline fallback synchronized with the served template.
 encoded=base64.b64encode(TARGET.read_bytes()).decode('ascii')

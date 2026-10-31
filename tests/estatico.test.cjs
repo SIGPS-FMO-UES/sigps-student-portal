@@ -23,7 +23,7 @@ test('el modo estático conserva el catálogo y sus relaciones sin hacer peticio
 test('las cuatro páginas tienen recursos relativos existentes para un sitio Pages de proyecto', () => {
   for (const page of ['index.html', 'procesos.html', 'checklist.html', 'cartas.html']) {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
-    assert.match(html, /js\/modo-documentos\.js/);
+    assert.doesNotMatch(html, /modo-documentos/);
     for (const [, ref] of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
       if (/^(?:https?:|mailto:|tel:|#|data:)/.test(ref)) continue;
       assert.ok(!ref.startsWith('/'), `${page}: ${ref} pierde el prefijo de Pages`);

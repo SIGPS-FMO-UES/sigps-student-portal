@@ -79,9 +79,18 @@ document.addEventListener('DOMContentLoaded',()=>{
     const value=escape(dataObj[key]||'');
     const dataAttr=prefix==='student'?`data-student-field="${key}"`:`data-field="${key}"`;
     const attrs=`id="${prefix}-${key}" name="${key}" ${dataAttr} aria-describedby="error-${key}" ${required?'required':''}`;
-    const numeric=key==='cantidad'?'min="1" step="1"':type==='number'?'min="0" max="100" step="0.01"':'';
+    const numeric=key==='cantidad'?'min="1" step="1"':key==='porcentaje'?'min="0" max="100" step="0.01"':type==='number'?'min="0" step="1"':'';
+    const hints={
+      introduccion:'Opcional: describe el proyecto, objetivos, lugar y período real. Si lo dejas vacío, el Word incluirá la guía paso a paso.',
+      desarrollo:'Opcional: explica en orden lógico las actividades ejecutadas según tu anteproyecto (diagnóstico, actividad 1, 2, 3...). Si lo dejas vacío, el Word incluirá la guía.',
+      resultados:'Opcional: detalla tus Alcances (logros medibles) y Obstáculos encontrados.',
+      logrosResumen:'Opcional: resumen breve en viñetas o puntos para el Cuadro Resumen y el Formulario N.º 8 (MINED).',
+      conclusiones:'Opcional: balance entre los logros alcanzados y los obstáculos superados.',
+      recomendaciones:'Opcional: sugerencias para la institución, futuros estudiantes y factibilidad de réplica.'
+    };
+    const ph=stage==='memoria'&&hints[key]?` placeholder="${escape(hints[key])}"`:'';
     return `<div class="form-field ${type==='textarea'?'wide':''}"><label for="${prefix}-${key}">${escape(label)} ${required?'*':'<span>Opcional</span>'}</label>`+
-      (key==='area'?`<select ${attrs}><option value="">Selecciona un área</option>${window.SIGPSAreasConocimiento.options().map(area=>`<option value="${escape(area.nombre)}" ${area.nombre===dataObj[key]?'selected':''}>${escape((area.codigo?area.codigo+' · ':'')+area.nombre)}</option>`).join('')}</select>`:type==='textarea'?`<textarea ${attrs} rows="4">${value}</textarea>`:`<input ${attrs} type="${type}" value="${value}" ${numeric} ${type==='text'?'maxlength="300"':''}>`)+
+      (key==='area'?`<select ${attrs}><option value="">Selecciona un área</option>${window.SIGPSAreasConocimiento.options().map(area=>`<option value="${escape(area.nombre)}" ${area.nombre===dataObj[key]?'selected':''}>${escape((area.codigo?area.codigo+' · ':'')+area.nombre)}</option>`).join('')}</select>`:type==='textarea'?`<textarea ${attrs} rows="4"${ph}>${value}</textarea>`:`<input ${attrs} type="${type}" value="${value}" ${numeric} ${type==='text'?'maxlength="300"':''}>`)+
       `<span class="field-error" id="error-${key}"></span></div>`;
   }
 
@@ -100,7 +109,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(step===0){
       $('builder-title').textContent=`Equipo · ${stages[stage].short}`;
       const intro='Todos los integrantes deben ser de la misma carrera.'+(!usesCatalog?' Catálogo pendiente de conexión: completa los datos manualmente.':'');
-      $('form-fields').innerHTML=`<p class="form-intro">${escape(intro)} Los campos con * son obligatorios.</p><div class="form-grid">${usesCatalog?academicFields():''}${common[0].fields.filter(f=>f[0]!=='codigo'&&!(usesCatalog&&['carrera','departamento'].includes(f[0]))).map(f=>fieldHTML(f,values,'field')).join('')}</div>`;
+      const hasProjectDraft=stage==='memoria'&&drafts.proyecto?.values?.titulo;
+      const reuseTools=`<div class="schedule-tools" style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">`+
+        (hasProjectDraft?`<button type="button" id="import-from-project" class="flow-button secondary">Traer datos del Proyecto</button>`:'')+
+        `<button type="button" id="export-draft-json" class="text-button">Guardar borrador (.json)</button>`+
+        `<label class="text-button" style="cursor:pointer">Cargar borrador (.json)<input type="file" id="import-draft-json" accept="application/json,.json" hidden></label>`+
+        `</div>`;
+      $('form-fields').innerHTML=`<p class="form-intro">${escape(intro)} Los campos con * son obligatorios.</p>${reuseTools}<div class="form-grid">${usesCatalog?academicFields():''}${common[0].fields.filter(f=>f[0]!=='codigo'&&!(usesCatalog&&['carrera','departamento'].includes(f[0]))).map(f=>fieldHTML(f,values,'field')).join('')}</div>`;
       $('previous-step').hidden=true;
       $('next-step').textContent='Continuar a Alumnos →';
     }else if(step===1){
@@ -114,7 +129,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('builder-title').textContent=`Tu proyecto · ${stages[stage].short}`;
       const intro='Ingresa los datos generales del proyecto y la institución. Las fechas deben corresponder a tu proyecto.';
       const allProjectFields=window.SIGPSProcessData.projectFieldsFor(stage).filter(f=>stage!=='proyecto'||f[0]!=='lugar');
-      const generalKeys=['titulo','numero','area','institucion','direccionInstitucion','telefonoInstitucion','responsable'];
+      const generalKeys=['titulo','numero','area','codigo','horas','institucion','direccionInstitucion','telefonoInstitucion','responsable'];
       const f1=allProjectFields.filter(f=>generalKeys.includes(f[0]));
       const f2=allProjectFields.filter(f=>!generalKeys.includes(f[0]));
       $('form-fields').innerHTML=`<p class="form-intro">${escape(intro)} Los campos con * son obligatorios.</p>
@@ -150,15 +165,19 @@ document.addEventListener('DOMContentLoaded',()=>{
           <div class="form-section-card"><h3 class="form-section-title">4. Respaldos y Referencias</h3><div class="form-grid">${g4.map(f=>fieldHTML(f,values,'field')).join('')}</div></div>
         `;
       }else{
-        const g1=contentFields.filter(f=>['introduccion','desarrollo'].includes(f[0]));
-        const g2=contentFields.filter(f=>['resultados','conclusiones','recomendaciones'].includes(f[0]));
+        intro='Puedes redactar tus capítulos ahora o dejarlos en blanco para recibir una plantilla guiada en Word. Tus cartas y formularios anexos se llenarán automáticamente con tus datos generales.';
+        const g1=contentFields.filter(f=>['introduccion','desarrollo','actividadesEjecutadas'].includes(f[0]));
+        const g2=contentFields.filter(f=>['resultados','logrosResumen','conclusiones','recomendaciones'].includes(f[0]));
         const g3=contentFields.filter(f=>['humanos','materiales','financieros','procedenciaFondos'].includes(f[0]));
-        const g4=contentFields.filter(f=>['anexos'].includes(f[0]));
+        const g4Keys=['dificultades','cumplimiento','observaciones','avanceSupervision','region','departamentoLocalidad','municipio','docentesM','docentesF','adminM','adminF','otrosM','otrosF','gobNac','gobInt','empNac','empInt','propInst','propEst'];
+        const g4=contentFields.filter(f=>g4Keys.includes(f[0]));
+        const g5=contentFields.filter(f=>['anexos'].includes(f[0]));
         sectionsHTML=`
-          <div class="form-section-card"><h3 class="form-section-title">1. Introducción y Desarrollo</h3><div class="form-grid">${g1.map(f=>fieldHTML(f,values,'field')).join('')}</div></div>
-          <div class="form-section-card"><h3 class="form-section-title">2. Resultados y Conclusiones</h3><div class="form-grid">${g2.map(f=>fieldHTML(f,values,'field')).join('')}</div></div>
+          <div class="form-section-card"><h3 class="form-section-title">1. Introducción y Desarrollo (opcional: genera guía en Word si queda vacío)</h3><div class="form-grid">${g1.map(f=>fieldHTML(f,values,'field')).join('')}</div></div>
+          <div class="form-section-card"><h3 class="form-section-title">2. Resultados, Logros, Conclusiones y Recomendaciones</h3><div class="form-grid">${g2.map(f=>fieldHTML(f,values,'field')).join('')}</div></div>
           <div class="form-section-card"><h3 class="form-section-title">3. Recursos y Presupuesto</h3><div class="form-grid">${g3.map(f=>fieldHTML(f,values,'field')).join('')}</div></div>
-          <div class="form-section-card"><h3 class="form-section-title">4. Relación de Anexos</h3><div class="form-grid">${g4.map(f=>fieldHTML(f,values,'field')).join('')}</div></div>
+          <details class="form-section-card"><summary class="form-section-title" style="cursor:pointer">4. Datos opcionales para Informes (Form. 3–5) y MINED (Form. 8)</summary><p class="small-copy" style="margin:8px 0 12px">Si los completas aquí, los Formularios 3, 4, 5 y 8 saldrán prellenados. Si los dejas vacíos, se usan valores por defecto editables en Word.</p><div class="form-grid">${g4.map(f=>fieldHTML(f,values,'field')).join('')}</div></details>
+          <div class="form-section-card"><h3 class="form-section-title">5. Relación de Anexos y Evidencias</h3><div class="form-grid">${g5.map(f=>fieldHTML(f,values,'field')).join('')}</div></div>
         `;
       }
       $('form-fields').innerHTML=`<p class="form-intro">${escape(intro)}</p>${sectionsHTML}`;
@@ -262,7 +281,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const pending=stage==='inscripcion'?[]:stages[stage].fields.filter(([k,,,required])=>!required&&!['participantes','numero'].includes(k)&&!values[k]).map(([,label])=>label);
     $('preview-description').textContent=stage==='inscripcion'?'Revisa la hoja individual y completa los campos que aparezcan pendientes. Después de imprimirla, gestiona las firmas y reúne los otros cuatro documentos de inscripción.':`Este borrador no incorpora los archivos anexos, firmas ni sellos.${pending.length?' Secciones por completar: '+pending.join('; ')+'.':''}${stage==='proyecto'&&!activities.length?' El cronograma está pendiente.':''} Revisa la paginación y los límites de extensión de la guía antes de entregar.`;
     if(isProject)$('preview-description').textContent='Incluye portada, índice, contenido, cronogramas y cuadro resumen. Los archivos de los anexos los agregas tú.';
-    if(stage==='memoria')$('preview-description').textContent='Incluye una hoja de indicaciones por anexo, seguida de su modelo original cuando corresponde. Completa los modelos y reúne los documentos firmados antes de entregar.';
+    if(stage==='memoria')$('preview-description').textContent='Incluye portada, secciones guiadas, cuadro resumen institucional y tus cartas/formularios prellenados (Cartas 3–6 y Formularios 2–8) más la cuadrícula 4×4 de evidencias. Revisa los datos y gestiona las firmas en tinta azul antes de entregar.';
     $('print-document').disabled=true;
     $('preview-frame').srcdoc=generated.replace('</style>','.toolbar{display:none}.editable{pointer-events:none}</style>');
     $('builder-title').focus();
@@ -285,7 +304,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     document.querySelectorAll('[data-stage]').forEach(el=>{if(el.dataset.stage===stage)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
     $('builder').hidden=true;$('stage-content').hidden=false;$('form-fields').innerHTML='';
     $('stage-content').innerHTML=`<div class="guide-grid"><article class="flow-card"><p class="eyebrow">ETAPA ${s.number}</p><h2 id="stage-title" tabindex="-1">${s.title}</h2><p class="stage-lead">${s.intro}</p><div class="stage-cta-bar"><button type="button" id="start-builder" class="flow-button">Comenzar ${s.short.toLowerCase()} en Word →</button><a class="flow-button secondary" href="documentos/procesos/${stage}.docx" download>Descargar modelo Word</a></div><ol class="step-list">${s.steps.map(([t,d])=>`<li><strong>${t}</strong><p>${d}</p></li>`).join('')}</ol><div class="guide-note">${s.note}</div></article><aside class="guide-side" aria-label="Documentos y descargas"><section class="flow-card"><h3>${stage==='inscripcion'?'Documentos del expediente':'Documentos que debes reunir'}</h3><ol class="document-list">${s.documents.map(([t,d])=>`<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol><div class="guide-downloads"><a class="text-button" href="documentos/procesos/${stage}.pdf" download>Descargar guía oficial en PDF</a></div></section></aside></div>`;
-    $('start-builder').addEventListener('click',()=>{if(stage==='inscripcion'){window.SIGPSInscripcion.open();return;}$('stage-content').hidden=true;$('builder').hidden=false;step=0;renderForm();if(usesCatalog&&!catalogState)loadCatalog();$('builder').scrollIntoView({behavior:'auto',block:'start'});});
+    $('start-builder').addEventListener('click',()=>startBuilder());
+  }
+
+  function startBuilder(focus=true){
+    if(stage==='inscripcion'){window.SIGPSInscripcion.open();return;}
+    $('stage-content').hidden=true;
+    $('builder').hidden=false;
+    step=0;
+    renderForm(focus);
+    if(usesCatalog&&!catalogState)loadCatalog();
+    $('builder').scrollIntoView({behavior:'auto',block:'start'});
   }
 
   $('document-form').addEventListener('submit',e=>{
@@ -368,8 +397,46 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   $('form-fields').addEventListener('click',e=>{
     if(e.target.id==='process-catalog-retry'){saveFields();loadCatalog();}
+    if(e.target.id==='import-from-project'&&drafts.proyecto?.values){
+      const srcVals=drafts.proyecto.values, srcStudents=drafts.proyecto.students||[{}];
+      const skip=new Set(['introduccion','desarrollo','resultados','conclusiones','recomendaciones','anexos']);
+      Object.entries(srcVals).forEach(([k,val])=>{if(!skip.has(k)&&val!==undefined&&val!=='')values[k]=val;});
+      const schedActs=srcStudents[0]?.cronograma?.actividades;
+      if(Array.isArray(schedActs)&&schedActs.length&&!values.actividadesEjecutadas){
+        values.actividadesEjecutadas=schedActs.filter(a=>a?.actividad).map(a=>`${a.actividad} | ${a.horas||0}`).join('\n');
+      }
+      students=srcStudents.map(s=>({nombre:s.nombre||'',carnet:s.carnet||''}));
+      activeStudent=0;renderForm(false);
+    }
+    if(e.target.id==='export-draft-json'){
+      saveFields();
+      const blob=new Blob([JSON.stringify({stage,values,students,activities},null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=`borrador-${stage}-sigps.json`;a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
   });
   $('form-fields').addEventListener('change',e=>{
+    if(e.target.id==='import-draft-json'){
+      const file=e.target.files?.[0];if(!file)return;
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try{
+          const parsed=JSON.parse(String(reader.result||'{}'));
+          if(parsed.values&&typeof parsed.values==='object'){
+            Object.assign(values,parsed.values);
+            if(Array.isArray(parsed.students)&&parsed.students.length)students=parsed.students;
+            if(Array.isArray(parsed.activities))activities=parsed.activities;
+            if(catalogState&&values.id_departamento&&values.id_carrera){
+              try{const sel=catalogAPI.snapshot(catalogState.catalog,values.id_departamento,values.id_carrera,catalogState);Object.assign(values,sel,{catalogoAcademico:sel});}catch{}
+            }
+            activeStudent=0;renderForm(false);
+          }
+        }catch{showErrors({titulo:'El archivo JSON seleccionado no es un borrador válido.'});}
+      };
+      reader.readAsText(file);
+      return;
+    }
     if(['field-id_departamento','field-id_carrera'].includes(e.target.id)){
       saveFields();
       if(e.target.id==='field-id_departamento')values.id_carrera='';
@@ -462,13 +529,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(params.get('crear')==='1'||params.get('crear')==='true'){
       const doc=params.get('doc');
       if(stage==='inscripcion'&&window.SIGPSInscripcion?.open){
-        window.SIGPSInscripcion.open({cartaInstitucion:doc==='carta_institucion'});
-      }else if($('start-builder')){
-        $('start-builder').click();
-      }
+        window.SIGPSInscripcion.open({cartaInstitucion:doc==='carta_institucion'},false);
+      }else if($('start-builder'))startBuilder(false);
     }
   }
   window.addEventListener('hashchange',()=>{if(Object.prototype.hasOwnProperty.call(stages,location.hash.slice(1))){showStage();$('stage-title').focus();}});
-  showStage();
-  checkAutoStart();
+  if(!window.SIGPSIndividuales?.isActive?.()){
+    showStage();
+    checkAutoStart();
+  }
 });

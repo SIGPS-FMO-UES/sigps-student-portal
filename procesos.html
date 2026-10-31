@@ -12,9 +12,8 @@
   <link rel="apple-touch-icon" href="assets/logo-fmo-ues.jpg">
   <title>Tu proceso de servicio social · FMO–UES</title>
   <link rel="stylesheet" href="css/header.css?v=20261027c">
-  <link rel="stylesheet" href="css/portal.css?v=20261027c">
+  <link rel="stylesheet" href="css/portal.css?v=388b5d010eab">
   <link rel="stylesheet" href="css/procesos.css?v=20261027c">
-  <link rel="stylesheet" href="css/modo-documentos.css?v=20261027c">
   <link rel="stylesheet" href="css/cronograma.css?v=20261027c">
 </head>
 <body class="process-page">
@@ -107,13 +106,37 @@
         <iframe id="preview-frame" title="Vista previa del documento" sandbox="allow-same-origin allow-modals"></iframe>
       </div>
     </section>
+    <section id="formato-builder" class="builder" aria-labelledby="formato-title" hidden>
+      <div class="builder-header">
+        <div>
+          <p class="eyebrow">FORMULARIO INDIVIDUAL · WORD</p>
+          <h2 id="formato-title" tabindex="-1">Llenar documento</h2>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button type="button" id="formato-demo-btn" class="flow-button secondary">Cargar ejemplo</button>
+          <button type="button" id="formato-blank-link" class="text-button">Ver ejemplo</button>
+          <a href="index.html#formatos" class="text-button">Volver al portal</a>
+        </div>
+      </div>
+      <p id="fmt-demo-notice" class="small-copy" role="status" hidden></p>
+      <div id="formato-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+      <form id="formato-form" novalidate>
+        <div id="formato-fields"></div>
+        <div class="form-actions">
+          <button type="submit" class="flow-button">Generar</button>
+          <a id="formato-download" class="flow-button secondary" download hidden>Descargar</a>
+          <p id="formato-status" class="small-copy" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
     <p class="process-source">Modelos oficiales según las guías vigentes de la FMO–UES · Unidad de Proyección Social.</p>
   </main>
   <footer class="process-footer"><span>FMO–UES · Unidad de Proyección Social</span><span>Orientación, preparación y revisión de servicio social</span></footer>
-  <script src="js/catalogo-local.js?v=6e13bd81980e"></script><script src="js/api-config.js?v=cdc617f3f3f8"></script><script src="js/catalogo-academico.js?v=a9e2a2a1f3f5"></script>
-  <script src="js/vendor/pizzip.js?v=e0991056efc0"></script><script src="js/vendor/docxtemplater.js?v=adb241cdd240"></script><script src="js/inscripcion-plantilla.js?v=d1760710408c"></script><script src="js/inscripcion-horarios.js?v=adce1fbe6b45"></script><script src="js/inscripcion-documento.js?v=0faa01fb39c6"></script><script src="js/inscripcion-ejemplos.js?v=7ba2a4236aff"></script><script src="js/inscripcion.js?v=779730a4963b"></script>
-  <script src="js/cronograma.js?v=27bd937870fc"></script><script src="js/memoria-plantilla.js?v=aaa4edd00fd5"></script>
-  <script src="js/procesos-data.js?v=1bcf59415e0e"></script><script src="js/procesos-ejemplos.js?v=904b80190bec"></script><script src="js/areas-conocimiento.js?v=e3f4f8e6f245"></script><script src="js/documentos.js?v=e76bc05c67fd"></script><script src="js/memoria-documento.js?v=68eb80cf077d"></script><script src="js/proyecto-plantilla.js?v=6d39b871fff3"></script><script src="js/proyecto-documento.js?v=eede1a97315c"></script><script src="js/procesos.js?v=13ceecac6761"></script>
-  <script src="js/modo-documentos.js?v=84f36bb11dd2"></script>
+  <script src="js/catalogo-local.js?v=b9c8b877899e"></script><script src="js/api-config.js?v=fe711f0593a6"></script><script src="js/catalogo-academico.js?v=a9e2a2a1f3f5"></script>
+  <script src="js/vendor/pizzip.js?v=e0991056efc0"></script><script src="js/vendor/docxtemplater.js?v=adb241cdd240"></script><script src="js/inscripcion-plantilla.js?v=b58ee5bba9ef"></script><script src="js/inscripcion-horarios.js?v=adce1fbe6b45"></script><script src="js/inscripcion-documento.js?v=66ab905df444"></script><script src="js/inscripcion-ejemplos.js?v=8ba11cc855da"></script><script src="js/inscripcion.js?v=779730a4963b"></script>
+  <script src="js/cronograma.js?v=1c1b5b226023"></script><script src="js/memoria-plantilla.js?v=35eddd49a149"></script>
+  <script src="js/procesos-data.js?v=b2db8ca40d63"></script><script src="js/procesos-ejemplos.js?v=90fca5ba73cf"></script><script src="js/areas-conocimiento.js?v=e3f4f8e6f245"></script><script src="js/documentos.js?v=e76bc05c67fd"></script><script src="js/memoria-documento.js?v=6b78e4afeeca"></script><script src="js/proyecto-plantilla.js?v=44a992a72d17"></script><script src="js/proyecto-documento.js?v=85758f178605"></script><script src="js/procesos.js?v=0709406a84ce"></script>
+  <script src="js/individuales-plantillas.js?v=b396684f22db"></script><script src="js/individuales-documento.js?v=f9a0353f73f2"></script><script src="js/individuales.js?v=3d6303897449"></script>
+  <script src="js/ejemplos-vista.js?v=ec8a18009c6a"></script><script src="js/ejemplos-modal.js?v=ded911490279"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
     const api=typeof module!=='undefined'&&module.exports?require('./inscripcion-documento.js'):root.SIGPSInscripcionDocumento;
     const project={...api.defaults(),
       incluirCartaInstitucion:false,cantidad:String(count),
-      id_departamento:'2',id_carrera:'3',
-      carrera:'Ingeniería de Sistemas Informáticos',codigo:'DEMO',
+      id_departamento:'5',id_carrera:'32',
+      carrera:'Ingeniería en Sistemas Informáticos',codigo:'DEMO',
       departamento:'Departamento de Ingeniería y Arquitectura',seccion:'Sistemas Informáticos',
       titulo:'Proyecto de prueba: biblioteca comunitaria',institucion:'Centro Comunitario de Ejemplo',
       direccionInstitucion:'Calle de Ejemplo, San Miguel',lugarEjecucion:'Centro Comunitario de Ejemplo, San Miguel',

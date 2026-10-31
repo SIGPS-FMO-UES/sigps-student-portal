@@ -88,6 +88,9 @@
     data.cronogramaDetalle=schedule.detailsXML(students,v);
     data.cronogramaHoras=schedule.wordXML(students,v);
     data.totalHoras=String(v.horas);
+    const deptWithoutPrefix=clean(v.departamento).replace(/^departamento\s+de\s+/i,'').trim();
+    data.departamentoEncabezado=deptWithoutPrefix?'DEPARTAMENTO DE '+deptWithoutPrefix.toLocaleUpperCase('es-SV'):'DEPARTAMENTO DE _________________________';
+    data.carreraEncabezado=clean(v.carrera)?'CARRERA: '+clean(v.carrera).toLocaleUpperCase('es-SV'):'';
     return data;
   }
   function generate(template,v,activities,students,dependencies){

@@ -1,79 +1,165 @@
-/* Populate the institutional Word template locally; supporting signed forms are attached separately. */
+/* Populate the institutional Word template locally, including pre-filled annexes, Formulario 2 and 4x4 evidences grid. */
 (function(root){
   const documents=typeof module!=='undefined'&&module.exports?require('./documentos.js'):root.SIGPSDocuments;
   const contentKeys=['introduccion','desarrollo','resultados','conclusiones','recomendaciones'];
+  const contentGuides={
+    introduccion:[
+      '[Por completar] Indicación: Borre este texto de orientación antes de entregar el documento final.',
+      'En esta sección (máximo 2 páginas) redacte una descripción general, breve y clara de la Memoria de Servicio Social: el proyecto ejecutado, su número oficial, la institución y lugar donde se desarrolló, el período real de ejecución y las horas cumplidas.',
+      'Resuma los objetivos alcanzados y explique brevemente cómo está organizado el resto del documento (Desarrollo, Resultados, Conclusiones, Recomendaciones y Anexos).'
+    ],
+    desarrollo:[
+      '[Por completar] Indicación: Borre este texto de orientación antes de entregar el documento final.',
+      'En esta sección (máximo 6 páginas) analice y explique en orden lógico las actividades ejecutadas para cumplir los objetivos del proyecto, tomando como base las actividades aprobadas en su Anteproyecto:',
+      '1. Inicio del proyecto y diagnóstico inicial (reunión de inducción, normas de trabajo y estado inicial encontrado).\n2. Actividad 1 (detalle paso a paso de lo ejecutado, herramientas usadas y controles).\n3. Actividad 2 (clasificación, organización o ejecución técnica realizada).\n4. Actividad 3 (verificación, control de calidad o cierre) y actividades complementarias de apoyo.'
+    ],
+    resultados:[
+      '[Por completar] Indicación: Borre este texto de orientación antes de entregar el documento final.',
+      'En esta sección (máximo 2 páginas) presente dos apartados claros:\n- Alcances: logros concretos y medibles obtenidos durante el servicio social.\n- Obstáculos: dificultades encontradas (técnicas, operativas, de tiempo o aprendizaje) y cómo se superaron.'
+    ],
+    conclusiones:[
+      '[Por completar] Indicación: Borre este texto de orientación antes de entregar el documento final.',
+      'En esta sección (máximo 2 páginas) establezca la relación y balance entre los obstáculos enfrentados y los alcances logrados, reflexionando sobre el impacto en la institución beneficiaria y su formación profesional.'
+    ],
+    recomendaciones:[
+      '[Por completar] Indicación: Borre este texto de orientación antes de entregar el documento final.',
+      'En esta sección (máximo 2 páginas) incluya sugerencias prácticas para:\n1. La institución o unidad receptora (para superar obstáculos y mejorar procesos).\n2. Futuros estudiantes en servicio social.\n3. Factibilidad de réplica del proyecto en otras unidades o instituciones.'
+    ]
+  };
   const annexGuide=[
-  {
-    "nombre": "Formulario n.º 3 · Informe del 50 % del servicio social",
-    "instruccion": "Completa un informe por alumno al alcanzar el 50 %: actividades, fechas, horarios, horas, dificultades y cumplimiento de objetivos. Gestiona las firmas del tutor, del responsable de la institución y del coordinador de la Subunidad. Adjunta el informe revisado y firmado."
-  },
-  {
-    "nombre": "Formulario n.º 4 · Informe del 100 % del servicio social",
-    "instruccion": "Completa un informe por alumno al finalizar las horas, con las actividades realizadas y el total respaldado por la asistencia. Incluye dificultades, objetivos y observaciones. Gestiona las firmas del tutor, de la institución y del coordinador de la Subunidad."
-  },
-  {
-    "nombre": "Formulario n.º 5 · Supervisión y evaluación",
-    "instruccion": "Entrega el modelo al tutor o supervisor de Proyección Social para que registre la supervisión y evaluación. Firma donde corresponde al alumno y solicita las firmas y sellos del tutor y del representante de la institución. Adjunta la ficha revisada."
-  },
-  {
-    "nombre": "Carta n.º 3 · Constancia del docente tutor",
-    "instruccion": "Solicita al docente tutor una constancia por alumno. Comprueba nombre, carnet, carrera, proyecto, institución, fechas y horas realizadas. El tutor debe emitirla y firmarla; adjunta la constancia con la firma y el sello correspondientes."
-  },
-  {
-    "nombre": "Carta n.º 4 · Finalización, emitida por el subcoordinador",
-    "instruccion": "Solicita a la Subunidad de Proyección Social la constancia de finalización de cada alumno. Revisa los datos, fechas y horas antes de incorporarla. Debe estar firmada y sellada por el coordinador de la Subunidad."
-  },
-  {
-    "nombre": "Carta n.º 5 · Certificación (emitida después de la aprobación)",
-    "instruccion": "La Unidad de Proyección Social emite esta certificación después de aprobar la memoria. Solicítala cuando corresponda y confirma con coordinación cuándo incorporarla al expediente. No la completes ni la firmes como si ya estuviera emitida."
-  },
-  {
-    "nombre": "Carta n.º 6 · Finalización, emitida por la institución",
-    "instruccion": "Pide a la institución la constancia de finalización en papel membretado, con los alumnos, proyecto, fechas y horas realizadas. Debe incluir nombre y firma del responsable y sello institucional. El modelo indica escribir los datos en letras."
-  },
-  {
-    "nombre": "Formulario n.º 6 · Desempeño del estudiante",
-    "instruccion": "Entrega una ficha por alumno al responsable de la institución: él evalúa tu desempeño. No llenes tu propia calificación. Gestiona también la firma y sello del tutor. El modelo solicita envío confidencial; coordina su entrega e incorporación sin alterar la evaluación."
-  },
-  {
-    "nombre": "Formulario n.º 7 · Control de asistencia",
-    "instruccion": "Imprime una hoja por alumno y llénala a mano durante el servicio social: fecha, actividad, hora de entrada, hora de salida y firma. Al completar las hojas, solicita el nombre, firma y sello del responsable institucional. Escanea todas las hojas en orden de fecha."
-  },
-  {
-    "nombre": "Formulario n.º 8 · Formulario 3–5 para el MINED",
-    "instruccion": "Completa todos los apartados por alumno: año, área, proyecto, localidades, objetivos, logros, fechas, beneficiarios, personal y presupuesto según su procedencia. Usa los datos reales del proyecto y revisa que coincidan con el cuadro resumen; confirma con el tutor cualquier dato que desconozcas."
-  },
-  {
-    "nombre": "Perfil o anteproyecto de servicio social",
-    "instruccion": "Adjunta el proyecto que presentaste y fue revisado, completo y con sus anexos. Incluye los cronogramas y cuadros correspondientes. Usa la versión aprobada por tus responsables, no un borrador generado sin revisión."
-  },
-  {
-    "nombre": "Documentos de inscripción, incluida la carta de asignación del tutor",
-    "instruccion": "Reúne la carta de solicitud de la institución, las hojas de inscripción, la asignación de tutor, las constancias de aprobación del plan y los respaldos académicos del expediente presentado. Incorpora los documentos de todos los alumnos con las firmas y sellos que correspondan."
-  },
-  {
-    "nombre": "Solicitudes de prórroga, si corresponde",
-    "instruccion": "Si presentaste solicitudes de prórroga a Proyección Social o Junta Directiva, adjúntalas al final junto con la respuesta, si la tienes. Una solicitud no demuestra que fue autorizada. Si no solicitaste prórroga, omite este apartado."
-  }
-];
+    {
+      "nombre": "Cuadro resumen de la memoria",
+      "instruccion": "Ficha general del proyecto y tabla institucional de 6 columnas prellenadas con los datos ingresados."
+    },
+    {
+      "nombre": "Carta n.º 3 · Constancia del docente tutor",
+      "instruccion": "Constancia prellenada con los datos del equipo, proyecto, fechas y horas para firma y sello del docente tutor."
+    },
+    {
+      "nombre": "Carta n.º 4 · Constancia de finalización (Subunidad)",
+      "instruccion": "Constancia de cumplimiento prellenada para revisión, firma y sello de coordinación de la Subunidad."
+    },
+    {
+      "nombre": "Carta n.º 5 · Modelo de certificación",
+      "instruccion": "Formato oficial de referencia emitido posteriormente por la Unidad de Proyección Social."
+    },
+    {
+      "nombre": "Carta n.º 6 · Constancia de la institución",
+      "instruccion": "Constancia prellenada para imprimir en papel membretado de la institución receptora con firma y sello."
+    },
+    {
+      "nombre": "Formulario n.º 2 · Control de asesorías",
+      "instruccion": "Encabezado prellenado con tabla en blanco para registrar fechas, horarios y firma del docente tutor."
+    },
+    {
+      "nombre": "Formulario n.º 3 · Informe del 50 % del servicio social",
+      "instruccion": "Modelo prellenado con los datos generales del proyecto para detallar actividades al cumplir el 50 %."
+    },
+    {
+      "nombre": "Formulario n.º 4 · Informe del 100 % del servicio social",
+      "instruccion": "Modelo prellenado con los datos generales para consignar todas las actividades y el total final de horas."
+    },
+    {
+      "nombre": "Formulario n.º 5 · Ficha de supervisión y evaluación",
+      "instruccion": "Modelo prellenado con el equipo participante para evaluaciones de supervisión."
+    },
+    {
+      "nombre": "Formulario n.º 6 · Ficha de desempeño del estudiante",
+      "instruccion": "Ficha con los datos del estudiante para que el responsable institucional evalúe con «X» los 16 factores."
+    },
+    {
+      "nombre": "Formulario n.º 7 · Control de asistencia",
+      "instruccion": "Cuadro diario en blanco para llenar a mano durante la ejecución del servicio social, firmado y sellado."
+    },
+    {
+      "nombre": "Formulario n.º 8 · Formulario 3–5 para el MINED",
+      "instruccion": "Ficha estadística completa con área, localidad, logros, beneficiarios, personal y presupuesto."
+    },
+    {
+      "nombre": "Copia del anteproyecto de servicio social",
+      "instruccion": "Adjunta el perfil o anteproyecto aprobado con sus firmas, sellos y cronogramas."
+    },
+    {
+      "nombre": "Documentos de inscripción",
+      "instruccion": "Reúne: Carta de asignación del tutor (Carta 1), Carta de solicitud de la institución, Hoja de inscripción (Formulario 1), Carta 2 y Constancia del 60 %."
+    },
+    {
+      "nombre": "Evidencias de la ejecución del proyecto (cuadrícula 4×4)",
+      "instruccion": "Inserta las fotografías del proyecto en la cuadrícula 4×4 (16 espacios por página)."
+    },
+    {
+      "nombre": "Solicitudes de prórroga y respaldos (si corresponde)",
+      "instruccion": "Adjunta solicitudes de prórroga aprobadas u otros respaldos si existieran; de lo contrario, retira esta hoja."
+    }
+  ];
   const annexes=annexGuide.map(item=>item.nombre);
-  const annexIntro="Reúne los anexos en este orden. Completa los formularios, gestiona las firmas y sellos y escanea todas sus páginas de forma legible. Sustituye estas instrucciones por los documentos antes de entregar un único PDF.";
-  const supportingGuidance="Si tu tutor llevó un Formulario n.º 2 de control de asesorías, reúne los registros firmados y confirma con coordinación dónde incorporarlos. Agrega fotografías, capturas u otras evidencias propias con una breve descripción de lo realizado; ubícalas antes de las prórrogas, si las hay.";
+  const annexIntro="Reúne los anexos en este orden. Los modelos incluidos ya traen prellenados los datos generales del proyecto y equipo; completa las tablas de avance, gestiona firmas y sellos en tinta azul y escanea todo en un único PDF legible.";
+  const supportingGuidance="Al final de este documento se incluyen un modelo prellenado de Formulario N.º 2 (Control de Asesorías) y una cuadrícula 4×4 lista para colocar tus fotografías de evidencia antes de las prórrogas, si aplica.";
   const clean=x=>String(x??'').trim(),value=x=>clean(x)||'[Por completar]';
+  const contentParagraphs=(key,text)=>{
+    const raw=clean(text);
+    if(raw)return raw.split(/\r?\n/).filter(line=>line.trim()).map(line=>({text:line.trim()}));
+    const guide=contentGuides[key];
+    if(guide)return guide.flatMap(p=>p.split(/\r?\n/).filter(line=>line.trim()).map(line=>({text:line.trim()})));
+    return [{text:'[Por completar]'}];
+  };
   const paragraphs=x=>value(x).split(/\r?\n/).filter(x=>x.trim()).map(text=>({text:text.trim()}));
-  const date=x=>new Intl.DateTimeFormat('es-SV',{dateStyle:'long',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z'));
+  const date=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')?new Intl.DateTimeFormat('es-SV',{dateStyle:'long',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z')):'[Por completar]';
+  function hoursWords(raw){
+    const n=Number(raw);
+    const exact={100:'CIEN',200:'DOSCIENTAS',250:'DOSCIENTAS CINCUENTA',300:'TRESCIENTAS',400:'CUATROCIENTAS',500:'QUINIENTAS',600:'SEISCIENTAS',700:'SETECIENTAS',800:'OCHOCIENTAS',900:'NOVECIENTAS',1000:'MIL'};
+    if(exact[n])return exact[n];
+    return clean(raw)||'QUINIENTAS';
+  }
   function payload(v,students=[]){
     const issues=documents.errors('memoria',v,[],students);
     if(Object.keys(issues).length)throw new Error('Revisa los datos de la memoria antes de generar el Word.');
     if(!students.length||students.length!==Number(v.cantidad))throw new Error('La cantidad de alumnos no coincide con el equipo.');
     const data=Object.fromEntries(Object.entries(v).map(([k,x])=>[k,value(x)]));
-    for(const key of ['area','seccion','tutor','beneficiarios','objetivo','institucion','direccionInstitucion','procedenciaFondos'])data[key]=value(v[key]);
+    for(const key of ['area','seccion','tutor','beneficiarios','objetivo','institucion','direccionInstitucion','procedenciaFondos','responsable','telefonoInstitucion','lugar','coordinador','codigo']){
+      data[key]=value(v[key]);
+    }
     data.nombreMemoria=value(v.titulo);
     data.autores=students.map(s=>({nombre:clean(s.nombre),carnet:clean(s.carnet)}));
-    for(const key of contentKeys)data[key]=paragraphs(v[key]);
+    data.autoresNombres=data.autores.map(a=>a.nombre).join(', ')||'[Por completar]';
+    data.carnetsLista=data.autores.map(a=>a.carnet.toUpperCase()).join(', ')||'[Por completar]';
+    data.correosLista=data.autores.map(a=>a.carnet?a.carnet.toLowerCase()+'@ues.edu.sv':'').filter(Boolean).join(', ')||'[Por completar]';
+    const rawHours=clean(v.horas)||clean(v.catalogoAcademico?.horas)||'500';
+    data.horas=rawHours;
+    data.horasMitad=String(Math.round(Number(rawHours)/2)||250);
+    data.horasTexto=hoursWords(rawHours);
+    const parsedActs=clean(v.actividadesEjecutadas).split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map((line,idx)=>{
+      const parts=line.split('|');
+      return {
+        numero:String(idx+1),
+        actividad:clean(parts[0])||line,
+        horas:clean(parts[1])||'—'
+      };
+    });
+    data.actividadesResumen=parsedActs.length?parsedActs:[
+      {numero:'1',actividad:'[Por completar: actividad principal 1]',horas:'—'},
+      {numero:'2',actividad:'[Por completar: actividad principal 2]',horas:'—'},
+      {numero:'3',actividad:'[Por completar: actividad principal 3]',horas:'—'}
+    ];
+    data.seccionLinea=clean(v.seccion)?'\nSección: '+clean(v.seccion):'';
+    const deptClean=clean(v.departamento).replace(/^departamento\s+de\s+/i,'').trim();
+    data.departamentoEncabezado=deptClean?'DEPARTAMENTO DE '+deptClean.toLocaleUpperCase('es-SV'):'DEPARTAMENTO DE _________________________';
+    data.carreraEncabezado=clean(v.carrera)?'CARRERA: '+clean(v.carrera).toLocaleUpperCase('es-SV'):'';
+    for(const key of contentKeys)data[key]=contentParagraphs(key,v[key]);
     data.resultadosResumen=value(v.logrosResumen||v.resultados);
     data.recursosResumen=`Humanos: ${value(v.humanos)}\nMateriales: ${value(v.materiales)}\nFinancieros: ${value(v.financieros)}`;
     for(const key of ['inicio','fin','entrega'])data[key]=date(v[key]);
+    // Campos de informes (Form 3-5) y MINED (Form 8) con respaldos seguros
+    data.dificultades=clean(v.dificultades)||'Ninguna';
+    data.cumplimiento=clean(v.cumplimiento)||'Los objetivos se cumplen según el plan de trabajo';
+    data.observaciones=clean(v.observaciones)||'Ninguna';
+    data.avanceSupervision=clean(v.avanceSupervision)||'25% / 50% / 75% / 100% (completar según visita)';
+    data.anioCalificacion=clean(v.anioCalificacion)||(clean(v.fin).slice(0,4)||String(new Date().getFullYear()));
+    data.region=clean(v.region)||'[Por completar]';
+    data.departamentoLocalidad=clean(v.departamentoLocalidad)||'[Por completar]';
+    data.municipio=clean(v.municipio)||'[Por completar]';
+    for(const k of ['docentesM','docentesF','adminM','adminF','otrosM','otrosF'])data[k]=clean(v[k])||'0';
+    for(const k of ['gobNac','gobInt','empNac','empInt','propInst','propEst'])data[k]=clean(v[k])||'$0.00';
     data.anexos=paragraphs(v.anexos);
     data.anexosOrden=annexGuide.map((item,i)=>({numero:i+1,...item}));
     for(const [i,item] of annexGuide.entries()){data['anexo'+(i+1)+'Nombre']=item.nombre;data['anexo'+(i+1)+'Instruccion']=item.instruccion;}
@@ -88,6 +174,6 @@
     doc.render(payload(values,students));
     return doc.getZip().generate({type:'uint8array',compression:'DEFLATE'});
   }
-  const api={generate,payload,annexes,annexGuide,annexIntro,supportingGuidance,contentKeys};
+  const api={generate,payload,annexes,annexGuide,annexIntro,supportingGuidance,contentKeys,contentGuides};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SIGPSMemoriaDocumento=api;
 })(typeof window==='undefined'?globalThis:window);

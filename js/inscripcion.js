@@ -14,11 +14,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   async function loadCatalog(){
     if(catalogLoading)return;
     catalogLoading=true;catalogError='';
-    if(!section.hidden&&step===0)render();
+    if(!section.hidden&&step===0)render(false);
     try{catalogState=await catalogClient.load();}catch(error){catalogError=error.message;}
     finally{
       catalogLoading=false;
-      if(!section.hidden&&step===0){save();render();}
+      if(!section.hidden&&step===0){save();render(false);}
     }
   }
   function academicErrors(){
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     $('registration-errors').focus();return true;
   }
   function clearErrors(){ $('registration-errors').hidden=true;section.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));section.querySelectorAll('.field-error').forEach(el=>el.textContent=''); }
-  function render(){
+  function render(focus=true){
     clearErrors();
     $('registration-institution-letter').checked=project.incluirCartaInstitucion===true;
     $('registration-letter-option').hidden=step===4;
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       $('registration-download').hidden=true;$('registration-generate').hidden=false;$('registration-generate').disabled=busy;$('registration-status').textContent='';
 
     }
-    $('registration-title').focus();
+    if(focus)$('registration-title').focus();
   }
   function validStudents(){
     const seen=new Set();
@@ -231,5 +231,5 @@ document.addEventListener('DOMContentLoaded',()=>{
     finally{busy=false;$('registration-generate').disabled=false;}
   });
   window.addEventListener('hashchange',()=>{if(['inscripcion','proyecto','memoria'].includes(location.hash.slice(1))){save();revision++;section.hidden=true;}});
-  window.SIGPSInscripcion={open(options){if(options?.cartaInstitucion){project.incluirCartaInstitucion=true;}revision++;$('stage-content').hidden=true;$('builder').hidden=true;section.hidden=false;step=0;render();if(usesCatalog&&!catalogState)loadCatalog();section.scrollIntoView({block:'start'});}};
+  window.SIGPSInscripcion={open(options,focus=true){if(options?.cartaInstitucion){project.incluirCartaInstitucion=true;}revision++;$('stage-content').hidden=true;$('builder').hidden=true;section.hidden=false;step=0;render(focus);if(usesCatalog&&!catalogState)loadCatalog();section.scrollIntoView({block:'start'});}};
 });

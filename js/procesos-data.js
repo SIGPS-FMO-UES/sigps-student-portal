@@ -76,13 +76,53 @@
         ['Presenta para revisión final','Prepara tu expediente ordenado con firmas originales para la Subunidad de tu departamento.'],
         ['Gestiona tu certificación','Tras la aprobación final, la UPS emite la certificación oficial de tu servicio social.']
       ],
-      documents:[['Informes del 50 % y del 100 %','Formularios 3 y 4 completados con el docente tutor.'],['Supervisión y evaluación','Formularios 5 y 6 completados por la institución y tutor.'],['Constancias de tutoría y cierre','Cartas 3, 4 y 6 emitidas por tutor, coordinación e institución.'],['Modelo de certificación final','Carta 5 para emisión de certificación por la UPS.'],['Asistencia y formulario MINED','Formularios 7 y 8 de registro de horas.'],['Antecedentes del proyecto','Copia del proyecto aprobado y constancias de inscripción.']],
-      note:'Presenta tu memoria dentro de los 3 meses posteriores a la finalización de actividades para gestionar tu certificación.',
-      fields:[['numero','Número de proyecto','text',true],['participantes','Otros participantes: nombre, carnet y carrera por línea','textarea',false],['area','Área de conocimiento','select',false],['beneficiarios','Población beneficiada y cantidad','textarea',false],['objetivo','Objetivos del proyecto','textarea',false],['introduccion','Introducción (máximo 2 páginas)','textarea',false],['desarrollo','Desarrollo (máximo 6 páginas)','textarea',false],['resultados','Resultados: alcances y obstáculos (máximo 2 páginas)','textarea',false],['conclusiones','Conclusiones (máximo 2 páginas)','textarea',false],['recomendaciones','Recomendaciones (máximo 2 páginas)','textarea',false],['humanos','Recursos humanos (cantidades y composición)','textarea',false],['materiales','Recursos materiales','textarea',false],['financieros','Recursos financieros (montos y gastos)','textarea',false],['procedenciaFondos','Procedencia de los fondos','textarea',false],['anexos','Relación de anexos que agregarás','textarea',false]]
+      documents:[['Informes del 50 % y del 100 %','Formularios 3 y 4 prellenados con tus datos generales para completar con tu tutor.'],['Supervisión y evaluación','Formularios 5 y 6 prellenados para evaluación del tutor e institución.'],['Constancias de tutoría y cierre','Cartas 3, 4 y 6 generadas con los datos del proyecto y horas cumplidas.'],['Modelo de certificación final','Carta 5 de referencia emitida tras la aprobación de la memoria.'],['Asistencia y formulario MINED','Formularios 7 y 8 prellenados con datos de proyecto, localidad y presupuesto.'],['Asesorías, anteproyecto y evidencias','Formulario N.º 2, copia del anteproyecto, inscripción y cuadrícula 4×4 de evidencias.']],
+      note:'Los formularios y cartas se prellenan automáticamente con tus datos. Presenta tu memoria dentro de los 3 meses posteriores a la finalización de actividades.',
+      fields:[
+        ['numero','Número de proyecto','text',true],
+        ['area','Área de conocimiento','select',false],
+        ['codigo','Código de carrera (ej. I50515-1998)','text',false],
+        ['coordinador','Coordinador/a de Subunidad de Proyección Social','text',false],
+        ['horas','Total de horas ejecutadas (ej. 500)','number',false],
+        ['participantes','Otros participantes: nombre, carnet y carrera por línea','textarea',false],
+        ['beneficiarios','Población beneficiada y cantidad','textarea',false],
+        ['objetivo','Objetivos del proyecto','textarea',false],
+        ['introduccion','Introducción (máximo 2 páginas)','textarea',false],
+        ['desarrollo','Desarrollo (máximo 6 páginas)','textarea',false],
+        ['actividadesEjecutadas','Tabla de horas por actividad (una por línea: Actividad | Horas)','textarea',false],
+        ['resultados','Resultados: alcances y obstáculos (máximo 2 páginas)','textarea',false],
+        ['logrosResumen','Logros concretos (para Cuadro Resumen y Form. 8 MINED)','textarea',false],
+        ['conclusiones','Conclusiones (máximo 2 páginas)','textarea',false],
+        ['recomendaciones','Recomendaciones y factibilidad de réplica (máximo 2 páginas)','textarea',false],
+        ['humanos','Recursos humanos (cantidades y composición)','textarea',false],
+        ['materiales','Recursos materiales','textarea',false],
+        ['financieros','Recursos financieros (montos y gastos)','textarea',false],
+        ['procedenciaFondos','Procedencia de los fondos','textarea',false],
+        ['dificultades','Dificultades (Informes 50 % y 100 %)','text',false],
+        ['cumplimiento','Cumplimiento de objetivos y metas (Informes 50 % y 100 %)','text',false],
+        ['observaciones','Observaciones (Informes y Supervisión)','text',false],
+        ['avanceSupervision','Avance en Form. 5 (ej. Cien por ciento 100 %)','text',false],
+        ['region','Región (Form. 8 MINED, ej. Oriental)','text',false],
+        ['departamentoLocalidad','Departamento (Form. 8 MINED, ej. San Miguel)','text',false],
+        ['municipio','Municipio (Form. 8 MINED, ej. San Miguel)','text',false],
+        ['docentesM','Docentes Masculino (Form. 8 MINED)','number',false],
+        ['docentesF','Docentes Femenino (Form. 8 MINED)','number',false],
+        ['adminM','Personal Administrativo Masculino (Form. 8 MINED)','number',false],
+        ['adminF','Personal Administrativo Femenino (Form. 8 MINED)','number',false],
+        ['otrosM','Otro Personal Masculino (Form. 8 MINED)','number',false],
+        ['otrosF','Otro Personal Femenino (Form. 8 MINED)','number',false],
+        ['gobNac','Presupuesto Gobierno Nacional (USD)','text',false],
+        ['gobInt','Presupuesto Gobierno Internacional (USD)','text',false],
+        ['empNac','Presupuesto Empresa Privada Nacional (USD)','text',false],
+        ['empInt','Presupuesto Empresa Privada Internacional (USD)','text',false],
+        ['propInst','Presupuesto Propio de la Institución (USD)','text',false],
+        ['propEst','Presupuesto Propio del Estudiante (USD)','text',false],
+        ['anexos','Relación de anexos y evidencias que agregarás','textarea',false]
+      ]
     }
   };
-  const projectFieldsFor=stage=>[...['numero','area'].flatMap(key=>stages[stage].fields.filter(f=>f[0]===key)),...projectFields];
-  const contentFieldsFor=stage=>stages[stage].fields.filter(f=>!['numero','area','participantes'].includes(f[0]));
+  const projectFieldsFor=stage=>[...['numero','area','codigo','coordinador','horas'].flatMap(key=>stages[stage].fields.filter(f=>f[0]===key)),...projectFields];
+  const contentFieldsFor=stage=>stages[stage].fields.filter(f=>!['numero','area','codigo','coordinador','horas','participantes'].includes(f[0]));
   const api={common,stages,teamFields,studentFields,projectFields,projectFieldsFor,contentFieldsFor};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   else root.SIGPSProcessData=api;

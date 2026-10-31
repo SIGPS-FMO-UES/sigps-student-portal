@@ -92,12 +92,12 @@ def table(headers,keys,widths):
 
 cover('UNIVERSIDAD DE EL SALVADOR',bold=True,size=Pt(13.5),space_after=Pt(3))
 cover('FACULTAD MULTIDISCIPLINARIA ORIENTAL',bold=True,size=Pt(12),space_after=Pt(3))
-cover('DEPARTAMENTO: {departamento}',bold=False,size=Pt(11),space_after=Pt(2))
+cover('{departamentoEncabezado}',bold=True,size=Pt(11),space_after=Pt(2))
 p('{#tieneSeccion}','Cover')
 cover('SECCIÓN: {seccion}',bold=False,size=Pt(11),space_after=Pt(2))
 p('{/tieneSeccion}','Cover')
-cover('CARRERA: {carrera}',bold=False,size=Pt(11),space_after=Pt(8))
-with ZipFile(ROOT/'documentos/procesos/proyecto.docx') as z:logo=z.read('word/media/image1.png')
+cover('{carreraEncabezado}',bold=False,size=Pt(11),space_after=Pt(8))
+logo=(ROOT/'assets/logo-ues-minerva.png').read_bytes()
 par=p('','Cover')
 par.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.CENTER
 par.paragraph_format.space_before=Pt(4)

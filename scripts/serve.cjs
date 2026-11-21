@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const port = Number(process.env.PORT || 8765);
-const publicPages = new Set(['index.html', 'procesos.html', 'checklist.html']);
+const publicPages = new Set(['index.html', 'procesos.html', 'cartas.html', 'checklist.html']);
 const publicFolders = new Set(['css', 'js', 'assets', 'images', 'img', 'fonts', 'documentos']);
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',

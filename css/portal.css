@@ -809,6 +809,12 @@ a.hub-btn-secondary:hover {
   line-height: 1.4;
 }
 
+.section-updated {
+  margin: -12px 0 24px;
+  font-size: 13px;
+  color: #475569;
+}
+
 .format-actions {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

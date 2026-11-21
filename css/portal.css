@@ -795,11 +795,18 @@ a.hub-btn-secondary:hover {
 }
 
 .format-desc {
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   font-size: 13px;
   color: #64748b;
   line-height: 1.5;
   flex-grow: 1;
+}
+
+.format-meta {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.4;
 }
 
 .format-actions {

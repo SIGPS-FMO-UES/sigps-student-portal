@@ -1113,6 +1113,12 @@ a.hub-btn-secondary:hover {
   font-weight: 700;
 }
 
+.contact-card a {
+  color: var(--sigps-brand);
+  font-weight: 600;
+  word-break: break-word;
+}
+
 .contact-card .contact-note {
   padding-top: 10px;
   border-top: 1px solid #eadfe0;

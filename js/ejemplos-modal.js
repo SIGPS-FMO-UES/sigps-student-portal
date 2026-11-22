@@ -64,12 +64,29 @@
 
   function openPreview(key) {
     const data = root.SIGPSEjemplosVista?.[key];
-    if (!data) return false;
     const dlg = ensureModal();
+    const genEl = dlg.querySelector('#ejemplo-modal-generate');
+    const dlEl = dlg.querySelector('#ejemplo-modal-download');
+    const sheetEl = dlg.querySelector('#ejemplo-modal-sheet');
+
+    if (!data || data.unavailable || !data.downloadHref) {
+      dlg.querySelector('#ejemplo-modal-code').textContent = data?.code || 'Catálogo';
+      dlg.querySelector('#ejemplo-modal-title').textContent = data?.title || 'Formato no disponible';
+      genEl.hidden = true;
+      dlEl.hidden = true;
+      dlEl.removeAttribute('href');
+      sheetEl.innerHTML = `<p class="ejemplo-p is-bold">Formato no disponible o pendiente de actualización (${esc(key)}).</p><p class="ejemplo-p">No se inició ninguna descarga. Consulta con la Unidad de Proyección Social para confirmar la versión vigente.</p>`;
+      if (typeof dlg.showModal === 'function') {
+        if (!dlg.open) dlg.showModal();
+      } else {
+        dlg.setAttribute('open', '');
+      }
+      return true;
+    }
+
     dlg.querySelector('#ejemplo-modal-code').textContent = data.code || '';
     dlg.querySelector('#ejemplo-modal-title').textContent = data.title || '';
 
-    const genEl = dlg.querySelector('#ejemplo-modal-generate');
     if (data.generateHref) {
       genEl.href = data.generateHref;
       genEl.hidden = false;
@@ -77,15 +94,10 @@
       genEl.hidden = true;
     }
 
-    const dlEl = dlg.querySelector('#ejemplo-modal-download');
-    if (data.downloadHref) {
-      dlEl.href = data.downloadHref;
-      dlEl.hidden = false;
-    } else {
-      dlEl.hidden = true;
-    }
+    dlEl.href = data.downloadHref;
+    dlEl.hidden = false;
 
-    dlg.querySelector('#ejemplo-modal-sheet').innerHTML = renderBlocks(data.blocks);
+    sheetEl.innerHTML = renderBlocks(data.blocks);
     if (typeof dlg.showModal === 'function') {
       if (!dlg.open) dlg.showModal();
     } else {
